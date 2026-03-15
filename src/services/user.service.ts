@@ -2,16 +2,19 @@ import type { Prisma } from "../generated/prisma/client";
 import { prisma } from "../utils/prisma";
 
 export const userService = {
+  async getAll() {
+    return await prisma.user.findMany({});
+  },
   async create(body: Prisma.UserCreateInput) {
     return await prisma.user.create({
       data: body,
     });
   },
-  async search(keyword: string) {
+  async search(q: string) {
     return await prisma.user.findMany({
       where: {
         username: {
-          contains: keyword,
+          contains: q,
         },
       },
     });

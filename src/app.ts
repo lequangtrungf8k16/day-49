@@ -10,6 +10,7 @@ app.use(express.urlencoded());
 
 app.use(express.static(path.join(__dirname, "..", "public")));
 
+// Gọi dữ liệu từ database
 app.use("/api", rootRouter);
 
 app.listen(PORT, () => {
